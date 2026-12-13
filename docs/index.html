@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U+034F Combining Grapheme Joiner · NFC and NFD Test Vectors | MarkOrder Lab</title>
+  <meta name="description" content="Compare NFC and NFD with and without U+034F, the Combining Grapheme Joiner. Copy the exact code points, try a different sequence and check the results offline.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20fill%3D%22%23f7f6f0%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%227%22/%3E%3Cpath%20d%3D%22M4%2023V12l7%209%207-9%207%209%207-9v11%22%20fill%3D%22none%22%20stroke%3D%22%23152f2f%22%20stroke-width%3D%223.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M15%207l6-6h5l-8%206Z%22%20fill%3D%22%23b4411c%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%2300776b%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#vectors">Skip to test vectors</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top">
+        <svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true">
+          <path d="M2 23V12l7 9 7-9 7 9 7-9v11" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M13 7l6-6h5l-8 6Z" fill="#b4411c"/>
+          <circle cx="16" cy="30" r="3" fill="#00776b"/>
+        </svg>
+        MarkOrder Lab
+      </a>
+      <nav aria-label="On this page">
+        <a href="#vectors">Test vectors</a>
+        <a class="interactive" href="#workbench" hidden>Workbench</a>
+        <a href="#verify">Verify</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="kicker"><code>U+034F</code> Unicode normalization</div>
+        <h1>Combining Grapheme Joiner</h1>
+        <p>An acute accent and a dot below trade places in NFD until U+034F separates them.</p>
+      </div>
+      <svg class="specimen" viewBox="0 0 272 166" role="img" aria-labelledby="sample-title">
+        <title id="sample-title">Letter a with an acute accent (U+0301, class 230) and a dot below (U+0323, class 220).</title>
+        <g fill="none" stroke="#a9b5ad" stroke-width="1">
+          <path d="M0 46h151M0 123h151M27 0v166M125 0v166" stroke-dasharray="3 4"/>
+          <path d="M22 46h10m-5-5v10m93-5h10m-5-5v10M22 123h10m-5-5v10m93-5h10m-5-5v10"/>
+        </g>
+        <path fill="currentColor" fill-rule="evenodd" d="M108 113q4 6 10-1l2 2q-4 10-16 10t-13-12q-10 13-24 13-23 0-23-19 0-14 18-22 9-4 28-9v-7q0-19-15-19-13 0-13 7 0 2 2 5 1 3 1 5 0 8-9 8-8 0-8-9 0-8 9-14 8-6 22-6 28 0 28 23v34q0 9 1 11ZM90 80q-29 7-29 23 0 14 12 14 10 0 17-11Z"/>
+        <g class="acute">
+          <path fill="currentColor" d="M65 36 85 9q5-6 10-2 5 6-1 10L71 36Z"/>
+          <path stroke="currentColor" d="M105 14h51l9 9" fill="none"/>
+          <circle cx="165" cy="23" r="2" fill="currentColor"/>
+          <text x="177" y="27">U+0301</text>
+          <text x="177" y="45" class="class">class 230</text>
+        </g>
+        <g class="below">
+          <circle cx="76" cy="147" r="9" fill="currentColor"/>
+          <path stroke="currentColor" d="M94 147h61l10-15" fill="none"/>
+          <circle cx="165" cy="132" r="2" fill="currentColor"/>
+          <text x="177" y="136">U+0323</text>
+          <text x="177" y="154" class="class">class 220</text>
+        </g>
+      </svg>
+    </div>
+
+    <section id="vectors" aria-labelledby="vectors-title">
+      <div class="section-title">
+        <h2 id="vectors-title">NFC and NFD test vectors</h2>
+        <p id="checks" role="status"></p>
+      </div>
+      <div class="pair">
+        <article id="without-cgj">
+          <div class="case-title">
+            <h3>
+              <svg viewBox="0 0 44 24" aria-hidden="true">
+                <path class="below" d="M2 19h7C22 19 22 5 35 5h7m-5-4 5 4-5 4"/>
+                <path class="acute" d="M2 5h7c13 0 13 14 26 14h7m-5-4 5 4-5 4"/>
+              </svg>
+              Without CGJ
+            </h3>
+            <button class="load interactive" type="button" aria-label="Try in workbench without CGJ" hidden>Try in workbench <span aria-hidden="true">↓</span></button>
+          </div>
+          <dl>
+            <div><dt>Input</dt><dd><code>U+0061 U+0301 U+0323</code></dd></div>
+            <div><dt>NFD</dt><dd><code>U+0061 U+0323 U+0301</code></dd></div>
+            <div><dt>NFC</dt><dd><code>U+1EA1 U+0301</code></dd></div>
+          </dl>
+          <p class="effect"><span class="below" aria-hidden="true">ạ</span>NFC combines a with the dot below.</p>
+        </article>
+        <article id="with-cgj">
+          <div class="case-title">
+            <h3>
+              <svg viewBox="0 0 44 24" aria-hidden="true">
+                <path class="acute" d="M2 5h40m-5-4 5 4-5 4"/>
+                <path class="below" d="M2 19h40m-5-4 5 4-5 4"/>
+              </svg>
+              With CGJ
+            </h3>
+            <button class="load interactive" type="button" aria-label="Try in workbench with CGJ" hidden>Try in workbench <span aria-hidden="true">↓</span></button>
+          </div>
+          <dl>
+            <div><dt>Input</dt><dd><code>U+0061 U+0301 U+034F U+0323</code></dd></div>
+            <div><dt>NFD</dt><dd><code>U+0061 U+0301 U+034F U+0323</code></dd></div>
+            <div><dt>NFC</dt><dd><code>U+00E1 U+034F U+0323</code></dd></div>
+          </dl>
+          <p class="effect"><span class="acute" aria-hidden="true">á</span>NFC combines a with the acute accent.</p>
+        </article>
+      </div>
+      <div class="explanation">
+        <p><strong>NFD decomposes the text</strong> and sorts adjacent marks with nonzero canonical combining classes. The dot below (220) comes before the acute accent (230).</p>
+        <p><strong>CGJ is an invisible mark with class 0.</strong> Neither mark can move past it. NFC starts with NFD and composes eligible pairs. Both forms keep U+034F.</p>
+      </div>
+    </section>
+
+    <section class="interactive" id="workbench" aria-labelledby="workbench-title" hidden>
+      <div class="section-title">
+        <h2 id="workbench-title">Normalization workbench</h2>
+        <button type="button" id="reset"><span aria-hidden="true">↺</span> Reset example</button>
+      </div>
+      <div class="pair">
+        <div class="editor">
+          <label for="sequence">Hex code points</label>
+          <textarea id="sequence" rows="2" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="tip problem">U+0061 U+0301 U+0323</textarea>
+          <p id="tip">Separate up to 64 values with spaces. The U+ prefix is optional.</p>
+          <p id="problem" role="alert"></p>
+          <div class="controls">
+            <button id="insert" type="button">Insert CGJ</button>
+            <select id="position" aria-label="Where to insert CGJ"></select>
+            <button id="remove" type="button">Remove all CGJs</button>
+          </div>
+        </div>
+        <div class="results">
+          <fieldset>
+            <legend class="sr">Display and copy results as</legend>
+            <label><input type="radio" name="mode" value="points" checked><span>Code points</span></label>
+            <label><input type="radio" name="mode" value="escapes"><span>JS escapes</span></label>
+            <label><input type="radio" name="mode" value="text"><span>Text</span></label>
+          </fieldset>
+          <dl id="output">
+            <div><dt>Input</dt><dd><code></code></dd></div>
+            <div><dt>NFD</dt><dd><code></code></dd></div>
+            <div><dt>NFC</dt><dd><code></code></dd></div>
+          </dl>
+          <p id="state" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to edit sequences and copy results with a button. You can select the code points above or check them offline with Python.</p></noscript>
+
+    <footer class="pair" id="verify">
+      <section aria-labelledby="offline-title">
+        <h2 id="offline-title">Verify offline</h2>
+        <p>Save both files in the same folder and run <code>python3 verify.py</code> there. Python’s <code>unicodedata</code> checks all four outputs.</p>
+        <div class="links">
+          <a href="vectors.json" download>vectors.json <span aria-hidden="true">↓</span></a>
+          <a href="verify.py" download>verify.py <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Unicode references</h2>
+        <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-23/">§23.2.4 · Combining Grapheme Joiner&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="https://www.unicode.org/reports/tr15/">UAX #15 · Unicode Normalization Forms&nbsp;<span aria-hidden="true">↗</span></a>
+      </section>
+    </footer>
+  </main>
+  <template id="copy-template">
+    <button class="copy" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="8" y="8" width="13" height="13" rx="2.4"/>
+        <path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/>
+      </svg>
+    </button>
+  </template>
+  <div id="notice" role="status"></div>
+</body>
+</html>
